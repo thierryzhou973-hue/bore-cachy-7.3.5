@@ -54,3 +54,5 @@ Voir `docs/BUILD-INSTALL.md`, `docs/ROLLBACK.md`, `docs/BENCHMARKS.md`, `docs/CO
   (sha256 `d2eaa8e8…2173b4`), appliqué et vérifié (dry-run OK) sur l'arbre 7.3.5.
 - Config amont : `CachyOS/linux-cachyos` branche master, `linux-cachyos-bore/config` (7.3.x).
 - Aucun secret ni clé dans le dépôt. Aucune modification hors de ce dossier.
+
+> État du projet, décisions et chronologie : dépôt séparé `memoire-partagee`.
