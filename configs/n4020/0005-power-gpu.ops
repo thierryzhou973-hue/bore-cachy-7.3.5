@@ -1,0 +1,11 @@
+# 0005 — Basse consommation + iGPU UHD 600 (Gen9.5, Goldmont Plus) :
+# autosuspend USB moins agressif (moins de cycles veille/réveil = moins de latence),
+# pas d'hyperviseur (machine nue), intel_pstate + schedutil + intel_idle conservés.
+--set-val USB_AUTOSUSPEND_DELAY 10
+-d XEN
+-d HYPERVISOR_GUEST
+-m DRM_I915
+-e X86_INTEL_PSTATE
+-e CPU_FREQ_DEFAULT_GOV_SCHEDUTIL
+-e CPU_IDLE
+-e INTEL_IDLE

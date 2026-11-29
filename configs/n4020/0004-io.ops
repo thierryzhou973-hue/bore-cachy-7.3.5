@@ -1,0 +1,6 @@
+# 0004 — I/O : adios (Adaptive Deadline I/O Scheduler, présent dans l'arbre 7.3)
+# en ordonnanceur par défaut ; BFQ conservé (CachyOS) pour la latence interactive.
+-e MQ_IOSCHED_ADIOS
+-e MQ_IOSCHED_DEFAULT_ADIOS
+-e IOSCHED_BFQ
+-e BFQ_GROUP_IOSCHED

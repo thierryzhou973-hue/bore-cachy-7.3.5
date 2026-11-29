@@ -1,0 +1,70 @@
+From 889e7defd7bbcc83c7a4e5759c0994a0f7ce8ebc Mon Sep 17 00:00:00 2001
+From: BORE N4020 <build@cachyos>
+Date: Sun, 29 Nov 2026 19:37:32 +0000
+Subject: [PATCH 09/10] fichiers runtime N4020 + preset mkinitcpio
+
+---
+ files/99-i915-n4020.conf              |  4 ++++
+ files/99-n4020-sata-alpm.rules        |  4 ++++
+ files/99-n4020-sysctl.conf            |  9 +++++++++
+ files/linux-cachyos-bore-n4020.preset | 10 ++++++++++
+ 4 files changed, 27 insertions(+)
+ create mode 100644 files/99-i915-n4020.conf
+ create mode 100644 files/99-n4020-sata-alpm.rules
+ create mode 100644 files/99-n4020-sysctl.conf
+ create mode 100644 files/linux-cachyos-bore-n4020.preset
+
+diff --git a/files/99-i915-n4020.conf b/files/99-i915-n4020.conf
+new file mode 100644
+index 0000000..30e5ac9
+--- /dev/null
++++ b/files/99-i915-n4020.conf
+@@ -0,0 +1,4 @@
++# iGPU UHD 600 (Gen9.5, Celeron N4020) — basse consommation
++# En 7.3.5, RC6 est actif par défaut (plus de paramètre enable_rc6) ; on force
++# seulement la compression framebuffer (FBC), éteinte par défaut (-1 = auto).
++options i915 enable_fbc=1
+diff --git a/files/99-n4020-sata-alpm.rules b/files/99-n4020-sata-alpm.rules
+new file mode 100644
+index 0000000..4761b63
+--- /dev/null
++++ b/files/99-n4020-sata-alpm.rules
+@@ -0,0 +1,4 @@
++# ALPM (Aggressive Link Power Management) SATA en mode intermédiaire :
++# économie d'énergie disque sans la latence de réveil du mode "min_power".
++# Cible Lenovo V15 IGL (contrôleur AHCI / eMMC selon modèle).
++ACTION=="add|change", SUBSYSTEM=="scsi_host", KERNEL=="host*", ATTR{link_power_management_policy}="med_power_with_dipm"
+diff --git a/files/99-n4020-sysctl.conf b/files/99-n4020-sysctl.conf
+new file mode 100644
+index 0000000..5aa32ce
+--- /dev/null
++++ b/files/99-n4020-sysctl.conf
+@@ -0,0 +1,9 @@
++# Sysctls N4020 — 4 Go de RAM, 2 cœurs, cible latence + basse conso
++# Moins de swap agressif, moins de writeback brutal, watchdog off (économie + latence)
++vm.swappiness = 10
++vm.dirty_background_ratio = 5
++vm.dirty_ratio = 10
++vm.vfs_cache_pressure = 50
++kernel.nmi_watchdog = 0
++kernel.sched_autogroup_enabled = 1
++net.core.default_qdisc = fq
+diff --git a/files/linux-cachyos-bore-n4020.preset b/files/linux-cachyos-bore-n4020.preset
+new file mode 100644
+index 0000000..43ce2c4
+--- /dev/null
++++ b/files/linux-cachyos-bore-n4020.preset
+@@ -0,0 +1,10 @@
++# Preset mkinitcpio dédié au noyau N4020 — ne touche pas aux presets des autres noyaux.
++# Utilisation :  mkinitcpio -p linux-cachyos-bore-n4020
++ALL_config='/etc/mkinitcpio.conf'
++ALL_kver='/boot/vmlinuz-cachyos-bore-n4020'
++
++PRESETS=('default')
++
++default_config='/etc/mkinitcpio.conf'
++default_image='/boot/initramfs-cachyos-bore-n4020.img'
++default_options='--autodetect'
+-- 
+2.43.0
+

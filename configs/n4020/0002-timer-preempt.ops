@@ -1,0 +1,17 @@
+# 0002 — Latence interactive : tick 1000 Hz + PREEMPT full + high-res timers.
+# (HZ_1000 et PREEMPT full sont déjà les défauts CachyOS ; on les fige ici et on
+#  éteint explicitement les alternatives pour que la config soit non ambiguë.)
+-e HZ_1000
+-d HZ_100
+-d HZ_250
+-d HZ_300
+-d HZ_500
+-d HZ_600
+-d HZ_750
+-d HZ_PERIODIC
+--set-val HZ 1000
+-e PREEMPT
+-d PREEMPT_NONE
+-d PREEMPT_VOLUNTARY
+-d PREEMPT_LAZY
+-e HIGH_RES_TIMERS

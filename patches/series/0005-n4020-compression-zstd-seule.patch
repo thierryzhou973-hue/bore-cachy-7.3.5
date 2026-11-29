@@ -1,0 +1,88 @@
+From 3dce5cee7a495427df4f2db6514c38fedbb2ed65 Mon Sep 17 00:00:00 2001
+From: BORE N4020 <build@cachyos>
+Date: Sun, 29 Nov 2026 19:37:17 +0000
+Subject: [PATCH 05/10] n4020: compression zstd seule
+
+---
+ config                             | 24 ++++++++++++------------
+ configs/n4020/0003-compression.ops | 26 ++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+), 12 deletions(-)
+ create mode 100644 configs/n4020/0003-compression.ops
+
+diff --git a/config b/config
+index 2cbc811..851c1ab 100644
+--- a/config
++++ b/config
+@@ -284,12 +284,12 @@ CONFIG_SCHED_POC_SELECTOR=y
+ CONFIG_RELAY=y
+ CONFIG_BLK_DEV_INITRD=y
+ CONFIG_INITRAMFS_SOURCE=""
+-CONFIG_RD_GZIP=y
+-CONFIG_RD_BZIP2=y
+-CONFIG_RD_LZMA=y
+-CONFIG_RD_XZ=y
+-CONFIG_RD_LZO=y
+-CONFIG_RD_LZ4=y
++# CONFIG_RD_GZIP is not set
++# CONFIG_RD_BZIP2 is not set
++# CONFIG_RD_LZMA is not set
++# CONFIG_RD_XZ is not set
++# CONFIG_RD_LZO is not set
++# CONFIG_RD_LZ4 is not set
+ CONFIG_RD_ZSTD=y
+ CONFIG_BOOT_CONFIG=y
+ # CONFIG_BOOT_CONFIG_FORCE is not set
+@@ -12304,12 +12304,12 @@ CONFIG_XZ_DEC_RISCV=y
+ CONFIG_XZ_DEC_MICROLZMA=y
+ CONFIG_XZ_DEC_BCJ=y
+ # CONFIG_XZ_DEC_TEST is not set
+-CONFIG_DECOMPRESS_GZIP=y
+-CONFIG_DECOMPRESS_BZIP2=y
+-CONFIG_DECOMPRESS_LZMA=y
+-CONFIG_DECOMPRESS_XZ=y
+-CONFIG_DECOMPRESS_LZO=y
+-CONFIG_DECOMPRESS_LZ4=y
++# CONFIG_DECOMPRESS_GZIP is not set
++# CONFIG_DECOMPRESS_BZIP2 is not set
++# CONFIG_DECOMPRESS_LZMA is not set
++# CONFIG_DECOMPRESS_XZ is not set
++# CONFIG_DECOMPRESS_LZO is not set
++# CONFIG_DECOMPRESS_LZ4 is not set
+ CONFIG_DECOMPRESS_ZSTD=y
+ CONFIG_GENERIC_ALLOCATOR=y
+ CONFIG_REED_SOLOMON=m
+diff --git a/configs/n4020/0003-compression.ops b/configs/n4020/0003-compression.ops
+new file mode 100644
+index 0000000..8cf74e6
+--- /dev/null
++++ b/configs/n4020/0003-compression.ops
+@@ -0,0 +1,26 @@
++# 0003 — Compression zstd seule (déjà le choix CachyOS) : on retire gzip/xz/lzma/lzo/lz4
++# pour alléger le noyau et accélérer la décompression au boot sur 2 cœurs / 4 Mo de L2.
++-e KERNEL_ZSTD
++-d KERNEL_GZIP
++-d KERNEL_BZIP2
++-d KERNEL_LZMA
++-d KERNEL_XZ
++-d KERNEL_LZO
++-d KERNEL_LZ4
++-e RD_ZSTD
++-d RD_GZIP
++-d RD_BZIP2
++-d RD_LZMA
++-d RD_XZ
++-d RD_LZO
++-d RD_LZ4
++-e MODULE_COMPRESS_ZSTD
++-d MODULE_COMPRESS_GZIP
++-d MODULE_COMPRESS_XZ
++-e DECOMPRESS_ZSTD
++-d DECOMPRESS_GZIP
++-d DECOMPRESS_BZIP2
++-d DECOMPRESS_LZMA
++-d DECOMPRESS_XZ
++-d DECOMPRESS_LZO
++-d DECOMPRESS_LZ4
+-- 
+2.43.0
+

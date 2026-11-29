@@ -1,0 +1,60 @@
+From d0999b36594c2d82e334ab0c9e500dacc1165848 Mon Sep 17 00:00:00 2001
+From: BORE N4020 <build@cachyos>
+Date: Sun, 29 Nov 2026 19:37:25 +0000
+Subject: [PATCH 07/10] n4020: basse conso (USB autosuspend 10 s, XEN off) +
+ i915/pstate/idle
+
+---
+ config                           |  6 +++---
+ configs/n4020/0005-power-gpu.ops | 11 +++++++++++
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+ create mode 100644 configs/n4020/0005-power-gpu.ops
+
+diff --git a/config b/config
+index 62c2813..b6dc61f 100644
+--- a/config
++++ b/config
+@@ -433,12 +433,12 @@ CONFIG_IOSF_MBI=y
+ # CONFIG_IOSF_MBI_DEBUG is not set
+ CONFIG_X86_SUPPORTS_MEMORY_FAILURE=y
+ CONFIG_SCHED_OMIT_FRAME_POINTER=y
+-CONFIG_HYPERVISOR_GUEST=y
++# CONFIG_HYPERVISOR_GUEST is not set
+ CONFIG_PARAVIRT=y
+ CONFIG_PARAVIRT_XXL=y
+ CONFIG_PARAVIRT_SPINLOCKS=y
+ CONFIG_X86_HV_CALLBACK_VECTOR=y
+-CONFIG_XEN=y
++# CONFIG_XEN is not set
+ CONFIG_XEN_PV=y
+ CONFIG_XEN_512GB=y
+ CONFIG_XEN_PV_SMP=y
+@@ -8811,7 +8811,7 @@ CONFIG_USB_DEFAULT_PERSIST=y
+ # CONFIG_USB_OTG is not set
+ # CONFIG_USB_OTG_PRODUCTLIST is not set
+ CONFIG_USB_LEDS_TRIGGER_USBPORT=m
+-CONFIG_USB_AUTOSUSPEND_DELAY=2
++CONFIG_USB_AUTOSUSPEND_DELAY=10
+ CONFIG_USB_DEFAULT_AUTHORIZATION_MODE=1
+ CONFIG_USB_MON=m
+ 
+diff --git a/configs/n4020/0005-power-gpu.ops b/configs/n4020/0005-power-gpu.ops
+new file mode 100644
+index 0000000..0d60c6f
+--- /dev/null
++++ b/configs/n4020/0005-power-gpu.ops
+@@ -0,0 +1,11 @@
++# 0005 — Basse consommation + iGPU UHD 600 (Gen9.5, Goldmont Plus) :
++# autosuspend USB moins agressif (moins de cycles veille/réveil = moins de latence),
++# pas d'hyperviseur (machine nue), intel_pstate + schedutil + intel_idle conservés.
++--set-val USB_AUTOSUSPEND_DELAY 10
++-d XEN
++-d HYPERVISOR_GUEST
++-m DRM_I915
++-e X86_INTEL_PSTATE
++-e CPU_FREQ_DEFAULT_GOV_SCHEDUTIL
++-e CPU_IDLE
++-e INTEL_IDLE
+-- 
+2.43.0
+

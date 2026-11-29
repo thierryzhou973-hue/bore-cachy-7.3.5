@@ -1,0 +1,86 @@
+From 165d14efd70d44882a93cf84c6dc6f62466c67aa Mon Sep 17 00:00:00 2001
+From: BORE N4020 <build@cachyos>
+Date: Sun, 29 Nov 2026 19:37:17 +0000
+Subject: [PATCH 03/10] =?UTF-8?q?n4020:=20topologie=202C/2T=20=E2=80=94=20?=
+ =?UTF-8?q?NUMA/SMT=20off,=20NR=5FCPUS=3D8?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ config                          | 16 ++++++++--------
+ configs/n4020/0001-topology.ops | 10 ++++++++++
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+ create mode 100644 configs/n4020/0001-topology.ops
+
+diff --git a/config b/config
+index e369f53..9c5351a 100644
+--- a/config
++++ b/config
+@@ -234,9 +234,9 @@ CONFIG_CC_NO_ARRAY_BOUNDS=y
+ CONFIG_GCC_NO_STRINGOP_OVERFLOW=y
+ CONFIG_CC_NO_STRINGOP_OVERFLOW=y
+ CONFIG_ARCH_SUPPORTS_INT128=y
+-CONFIG_NUMA_BALANCING=y
++# CONFIG_NUMA_BALANCING is not set
+ CONFIG_SCHED_CACHE=y
+-CONFIG_NUMA_BALANCING_DEFAULT_ENABLED=y
++# CONFIG_NUMA_BALANCING_DEFAULT_ENABLED is not set
+ CONFIG_SLAB_OBJ_EXT=y
+ CONFIG_CGROUPS=y
+ CONFIG_PAGE_COUNTER=y
+@@ -482,11 +482,11 @@ CONFIG_HPET_EMULATE_RTC=y
+ CONFIG_DMI=y
+ # CONFIG_GART_IOMMU is not set
+ CONFIG_BOOT_VESA_SUPPORT=y
+-CONFIG_MAXSMP=y
++# CONFIG_MAXSMP is not set
+ CONFIG_NR_CPUS_RANGE_BEGIN=8192
+ CONFIG_NR_CPUS_RANGE_END=8192
+ CONFIG_NR_CPUS_DEFAULT=8192
+-CONFIG_NR_CPUS=8192
++CONFIG_NR_CPUS=8
+ CONFIG_SCHED_MC_PRIO=y
+ CONFIG_X86_LOCAL_APIC=y
+ CONFIG_ACPI_MADT_WAKEUP=y
+@@ -523,9 +523,9 @@ CONFIG_X86_DIRECT_GBPAGES=y
+ CONFIG_X86_CPA_STATISTICS=y
+ CONFIG_X86_MEM_ENCRYPT=y
+ CONFIG_AMD_MEM_ENCRYPT=y
+-CONFIG_NUMA=y
+-CONFIG_AMD_NUMA=y
+-CONFIG_X86_64_ACPI_NUMA=y
++# CONFIG_NUMA is not set
++# CONFIG_AMD_NUMA is not set
++# CONFIG_X86_64_ACPI_NUMA is not set
+ CONFIG_NODES_SHIFT=10
+ CONFIG_ARCH_SPARSEMEM_ENABLE=y
+ CONFIG_ARCH_SPARSEMEM_DEFAULT=y
+@@ -900,7 +900,7 @@ CONFIG_HOTPLUG_SMT=y
+ CONFIG_ARCH_SUPPORTS_SCHED_SMT=y
+ CONFIG_ARCH_SUPPORTS_SCHED_CLUSTER=y
+ CONFIG_ARCH_SUPPORTS_SCHED_MC=y
+-CONFIG_SCHED_SMT=y
++# CONFIG_SCHED_SMT is not set
+ CONFIG_SCHED_CLUSTER=y
+ CONFIG_SCHED_MC=y
+ CONFIG_HOTPLUG_CORE_SYNC=y
+diff --git a/configs/n4020/0001-topology.ops b/configs/n4020/0001-topology.ops
+new file mode 100644
+index 0000000..196b2b5
+--- /dev/null
++++ b/configs/n4020/0001-topology.ops
+@@ -0,0 +1,10 @@
++# 0001 — Topologie N4020 : Goldmont Plus = 2 cœurs / 2 threads, PAS de SMT (Hyper-Threading),
++# PAS de NUMA (UMA), NR_CPUS resserré (moins de structures per-CPU allouées au boot).
++-d NUMA
++-d X86_64_ACPI_NUMA
++-d AMD_NUMA
++-d NUMA_BALANCING
++-d NUMA_BALANCING_DEFAULT_ENABLED
++-d SCHED_SMT
++-d MAXSMP
++--set-val NR_CPUS 8
+-- 
+2.43.0
+

@@ -1,0 +1,10 @@
+# Preset mkinitcpio dédié au noyau N4020 — ne touche pas aux presets des autres noyaux.
+# Utilisation :  mkinitcpio -p linux-cachyos-bore-n4020
+ALL_config='/etc/mkinitcpio.conf'
+ALL_kver='/boot/vmlinuz-cachyos-bore-n4020'
+
+PRESETS=('default')
+
+default_config='/etc/mkinitcpio.conf'
+default_image='/boot/initramfs-cachyos-bore-n4020.img'
+default_options='--autodetect'

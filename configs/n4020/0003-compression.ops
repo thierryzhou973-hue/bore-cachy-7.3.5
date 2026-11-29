@@ -1,0 +1,26 @@
+# 0003 — Compression zstd seule (déjà le choix CachyOS) : on retire gzip/xz/lzma/lzo/lz4
+# pour alléger le noyau et accélérer la décompression au boot sur 2 cœurs / 4 Mo de L2.
+-e KERNEL_ZSTD
+-d KERNEL_GZIP
+-d KERNEL_BZIP2
+-d KERNEL_LZMA
+-d KERNEL_XZ
+-d KERNEL_LZO
+-d KERNEL_LZ4
+-e RD_ZSTD
+-d RD_GZIP
+-d RD_BZIP2
+-d RD_LZMA
+-d RD_XZ
+-d RD_LZO
+-d RD_LZ4
+-e MODULE_COMPRESS_ZSTD
+-d MODULE_COMPRESS_GZIP
+-d MODULE_COMPRESS_XZ
+-e DECOMPRESS_ZSTD
+-d DECOMPRESS_GZIP
+-d DECOMPRESS_BZIP2
+-d DECOMPRESS_LZMA
+-d DECOMPRESS_XZ
+-d DECOMPRESS_LZO
+-d DECOMPRESS_LZ4

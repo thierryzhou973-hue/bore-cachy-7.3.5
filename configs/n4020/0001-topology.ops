@@ -1,0 +1,10 @@
+# 0001 — Topologie N4020 : Goldmont Plus = 2 cœurs / 2 threads, PAS de SMT (Hyper-Threading),
+# PAS de NUMA (UMA), NR_CPUS resserré (moins de structures per-CPU allouées au boot).
+-d NUMA
+-d X86_64_ACPI_NUMA
+-d AMD_NUMA
+-d NUMA_BALANCING
+-d NUMA_BALANCING_DEFAULT_ENABLED
+-d SCHED_SMT
+-d MAXSMP
+--set-val NR_CPUS 8

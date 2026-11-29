@@ -1,0 +1,4 @@
+# ALPM (Aggressive Link Power Management) SATA en mode intermédiaire :
+# économie d'énergie disque sans la latence de réveil du mode "min_power".
+# Cible Lenovo V15 IGL (contrôleur AHCI / eMMC selon modèle).
+ACTION=="add|change", SUBSYSTEM=="scsi_host", KERNEL=="host*", ATTR{link_power_management_policy}="med_power_with_dipm"

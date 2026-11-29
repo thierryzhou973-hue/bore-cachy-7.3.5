@@ -1,0 +1,7 @@
+build/snapshots/
+build/config.work
+*.pkg.tar.zst
+*.pkg.tar
+src/
+pkg/
+*.log

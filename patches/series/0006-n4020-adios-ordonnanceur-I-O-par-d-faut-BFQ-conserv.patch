@@ -1,0 +1,43 @@
+From fc585a91efeead58dd87bababbd20f5e00b04536 Mon Sep 17 00:00:00 2001
+From: BORE N4020 <build@cachyos>
+Date: Sun, 29 Nov 2026 19:37:25 +0000
+Subject: [PATCH 06/10] =?UTF-8?q?n4020:=20adios=20ordonnanceur=20I/O=20par?=
+ =?UTF-8?q?=20d=C3=A9faut,=20BFQ=20conserv=C3=A9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ config                    | 2 +-
+ configs/n4020/0004-io.ops | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+ create mode 100644 configs/n4020/0004-io.ops
+
+diff --git a/config b/config
+index 851c1ab..62c2813 100644
+--- a/config
++++ b/config
+@@ -1189,7 +1189,7 @@ CONFIG_BLK_ERROR_INJECTION=y
+ CONFIG_MQ_IOSCHED_DEADLINE=y
+ CONFIG_MQ_IOSCHED_KYBER=y
+ CONFIG_MQ_IOSCHED_ADIOS=y
+-# CONFIG_MQ_IOSCHED_DEFAULT_ADIOS is not set
++CONFIG_MQ_IOSCHED_DEFAULT_ADIOS=y
+ CONFIG_IOSCHED_BFQ=y
+ CONFIG_BFQ_GROUP_IOSCHED=y
+ # CONFIG_BFQ_CGROUP_DEBUG is not set
+diff --git a/configs/n4020/0004-io.ops b/configs/n4020/0004-io.ops
+new file mode 100644
+index 0000000..4f71855
+--- /dev/null
++++ b/configs/n4020/0004-io.ops
+@@ -0,0 +1,6 @@
++# 0004 — I/O : adios (Adaptive Deadline I/O Scheduler, présent dans l'arbre 7.3)
++# en ordonnanceur par défaut ; BFQ conservé (CachyOS) pour la latence interactive.
++-e MQ_IOSCHED_ADIOS
++-e MQ_IOSCHED_DEFAULT_ADIOS
++-e IOSCHED_BFQ
++-e BFQ_GROUP_IOSCHED
+-- 
+2.43.0
+

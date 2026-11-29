@@ -1,0 +1,26 @@
+# 0006 — Allègement mémoire/build pour 4 Go de RAM et 2 cœurs :
+# KALLSYMS_ALL off (économie de RAM au boot), DEBUG_INFO_NONE (build plus rapide,
+# vmlinux plus petit), RCU_NOCB_CPU off (pas de cœur spare sur 2 cœurs),
+# pas de virtio (machine physique), pas de NIC Intel (la V15 IGL est en Realtek r8169),
+# Wi-Fi RTL8821CE via rtw88 conservé en module.
+-d KALLSYMS_ALL
+-e KALLSYMS
+-e DEBUG_INFO_NONE
+-d DEBUG_INFO
+-d DEBUG_INFO_REDUCED
+-d RCU_NOCB_CPU
+-d VIRTIO
+-d VIRTIO_PCI
+-d VIRTIO_MMIO
+-d VIRTIO_BLK
+-d VIRTIO_NET
+-d SCSI_VIRTIO
+-d VIRTIO_CONSOLE
+-d NET_VENDOR_INTEL
+-d E1000
+-d E1000E
+-d IGB
+-d IGC
+-m R8169
+-m RTW88
+-m RTW88_8821CE

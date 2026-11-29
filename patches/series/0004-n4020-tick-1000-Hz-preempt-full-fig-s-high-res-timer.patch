@@ -1,0 +1,51 @@
+From 3009ce50701466c70e1ec1f12f69d0084256bc74 Mon Sep 17 00:00:00 2001
+From: BORE N4020 <build@cachyos>
+Date: Sun, 29 Nov 2026 19:37:17 +0000
+Subject: [PATCH 04/10] =?UTF-8?q?n4020:=20tick=201000=20Hz=20+=20preempt?=
+ =?UTF-8?q?=20full=20fig=C3=A9s,=20high-res=20timers?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ config                               |  2 ++
+ configs/n4020/0002-timer-preempt.ops | 17 +++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 configs/n4020/0002-timer-preempt.ops
+
+diff --git a/config b/config
+index 9c5351a..2cbc811 100644
+--- a/config
++++ b/config
+@@ -12845,3 +12845,5 @@ CONFIG_IO_URING_BPF_OPS=y
+ CONFIG_DRM_PANIC_SCREEN_QR_CODE=y
+ CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL="https://panic.archlinux.org/panic_report#"
+ CONFIG_DRM_PANIC_SCREEN_QR_VERSION=40
++# CONFIG_PREEMPT_NONE is not set
++# CONFIG_PREEMPT_VOLUNTARY is not set
+diff --git a/configs/n4020/0002-timer-preempt.ops b/configs/n4020/0002-timer-preempt.ops
+new file mode 100644
+index 0000000..5047ce4
+--- /dev/null
++++ b/configs/n4020/0002-timer-preempt.ops
+@@ -0,0 +1,17 @@
++# 0002 — Latence interactive : tick 1000 Hz + PREEMPT full + high-res timers.
++# (HZ_1000 et PREEMPT full sont déjà les défauts CachyOS ; on les fige ici et on
++#  éteint explicitement les alternatives pour que la config soit non ambiguë.)
++-e HZ_1000
++-d HZ_100
++-d HZ_250
++-d HZ_300
++-d HZ_500
++-d HZ_600
++-d HZ_750
++-d HZ_PERIODIC
++--set-val HZ 1000
++-e PREEMPT
++-d PREEMPT_NONE
++-d PREEMPT_VOLUNTARY
++-d PREEMPT_LAZY
++-e HIGH_RES_TIMERS
+-- 
+2.43.0
+

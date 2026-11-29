@@ -1,0 +1,30 @@
+# Tweaks appliqués par le PKGBUILD officiel linux-cachyos-bore (branche master,
+# _cpusched=bore, options par défaut) — reproduits à l'identique pour conserver
+# TOUTES les optimisations CachyOS + BORE de la base 7.3.5-2.
+# Format : une opération scripts/config par ligne.
+-e CACHY
+-e SCHED_BORE
+-d GENERIC_CPU
+-d MZEN4
+-e X86_NATIVE_CPU
+--set-str DRM_PANIC_SCREEN qr_code
+-e DRM_PANIC_SCREEN_QR_CODE
+--set-str DRM_PANIC_SCREEN_QR_CODE_URL https://panic.archlinux.org/panic_report#
+--set-val DRM_PANIC_SCREEN_QR_VERSION 40
+-d HZ_300
+-e HZ_1000
+--set-val HZ 1000
+-d HZ_PERIODIC
+-d NO_HZ_IDLE
+-d CONTEXT_TRACKING_USER_FORCE
+-e NO_HZ_FULL
+-e NO_HZ
+-e NO_HZ_COMMON
+-e CONTEXT_TRACKING
+-e PREEMPT
+-d PREEMPT_LAZY
+-d CC_OPTIMIZE_FOR_PERFORMANCE
+-e CC_OPTIMIZE_FOR_PERFORMANCE_O3
+-d TRANSPARENT_HUGEPAGE_MADVISE
+-e TRANSPARENT_HUGEPAGE_ALWAYS
+-e LTO_NONE
