@@ -181,3 +181,9 @@ sudo pacman -S linux-cachyos-bore     # ajoute une entrée de boot, rien à comp
 
 Noter que `CONFIG_NVME_CORE=m` : sans `modules` installés et sans initramfs régénéré,
 un `bzImage` seul ne démarrera pas.
+
+## Kit de build complet (29/11/2026)
+
+Le kit reproductible du noyau BORE + N4020 (config annotée 12 849 lignes, PKGBUILD, série de 6
+fichiers `.ops`, patch BORE vendor, fichiers runtime, docs de build/rollback/benchmarks) est
+désormais dans ce dépôt. Voir `README-noyau-bore-n4020.md` et `docs/BUILD-INSTALL.md`.
