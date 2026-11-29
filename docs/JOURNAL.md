@@ -51,12 +51,23 @@ Règle de lecture : ce qui est écrit ici a été **mesuré** ; ce qui n'a pas p
 - Docs : `BUILD-INSTALL.md`, `CONFIG-ANNOTATED.md`, `ROLLBACK.md`, `BENCHMARKS.md`, plus `benchmarks/bench.sh`.
 - **Non fait** : build réel sur la machine et relevé avant/après. Tant que ce banc n'a pas tourné, aucun gain n'est affirmé.
 
-## 5. Trous connus de cette mémoire
+## 5. Mémoire locale consolidée (`Doubao.memoire/`)
 
-- **Avant le 14/11/2026 : aucune trace.** Les environnements de travail antérieurs ont été réinitialisés (le 23/11 a effacé `/tmp`). Tout ce qui précède n'existe plus que dans la tête de Thierry.
+Un dossier de mémoire tenu à la main existe dans l'espace de travail :
+`/home/user/Doubao/chats/38453821987974402/Doubao.memoire/` — 16 fiches, 1 010 lignes, créé le 22/11/2026, dernière mise à jour le 25/11/2026.
+
+- Fiche de référence : `15-memoire-unifiee-2026-11-24.md` (état des projets, chiffres mesurés, refus, backlog, chemins).
+- Thèmes : préférences, machine, noyau, accès SSH, quotas, à-faire, runbook infra, équipe IA et clés.
+- Archives datées : `09` à `14` (état conversation, correctifs agent-bridge, inventaire fichiers, interface et essaims, réconciliation, backlog).
+
+**Volontairement absent du dépôt public** : la fiche `08` décrit l'emplacement des clés et le runbook d'accès. Une version expurgée peut être publiée si besoin.
+
+## 6. Trous connus de cette mémoire
+
+- **Avant le 14/11/2026 : aucune trace** dans les notes quotidiennes ; le dossier `Doubao.memoire/` ne remonte pas plus haut (créé le 22/11). Les environnements antérieurs ont été réinitialisés (le 23/11 a effacé `/tmp`). Tout ce qui précède n'existe plus que dans la tête de Thierry.
 - Confusion historique non levée : `uname -r` a renvoyé `5.10.198-android13-…` dans une session alors que `/usr/lib/modules` contient bien `7.3.5-2-cachyos-bore`. Interprétation retenue : artefact de namespace, noyau réel = 7.3.5-2 BORE *(non vérifié au reboot)*.
 
-## 6. Où trouver quoi
+## 7. Où trouver quoi
 
 - Kit noyau : ce dépôt. Archive : `noyau-livrables/bore-cachy-n4020.tar.gz` côté espace de travail, copie sûre `/opt/noyau-livrables/` sur le serveur.
 - État des fournisseurs et clés : `openbot-etat/keys-test-2026-11-29.md`.
