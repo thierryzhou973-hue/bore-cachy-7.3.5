@@ -77,3 +77,35 @@ patch -p1 < patchs/identite-android13.patch
 Autrement dit : cette couche est cosmétique. Si des applications refusent de
 tourner, la cause est presque toujours ailleurs (propriétés `ro.product.*`,
 `libhoudini`/`libndk`, absence de Google Play, SELinux) — pas la version du noyau.
+
+## 3. Réglages BORE à chaud (`sysctl`)
+
+BORE s'active et se règle sans recompiler, via `/proc/sys/kernel/sched_bore`.
+Les cinq réglages exposeés par le projet amont (README de `firelzrd/bore-scheduler`,
+908 étoiles, dernier push 23/11/2026) :
+
+| Sysctl | Défaut | Effet |
+|---|---|---|
+| `kernel.sched_bore` | 1 | 0 = EEVDF seul, 1 = BORE actif |
+| `kernel.sched_burst_cache_lifetime` | 75 000 000 | durée de cache (ns) du burst moyen des enfants |
+| `kernel.sched_burst_inherit_type` | 2 | 0 = pas d'héritage, 1 = parent→enfant, 2 = hiérarchie hub/stub |
+| `kernel.sched_burst_penalty_offset` | 24 | bits retirés au bitcount du burst ; plus haut = tâches courtes moins favorisées |
+| `kernel.sched_burst_penalty_scale` | 1536 | force de la discrimination selon le burst (1/1024) |
+| `kernel.sched_burst_smoothness` | 1 | 1 = pas de lissage de l'historique de score |
+
+Le dépôt amont indique que `sched_burst_inherit_type=2` « peut améliorer la réactivité
+en situation de fork massif, comme une compilation noyau » — c'est exactement le cas
+d'usage d'un build sur N4020, mais **ce n'est pas mesuré ici**.
+
+**NON VÉRIFIÉ sur la machine.** Ces valeurs sont les défauts amont : les changer sans
+mesure, c'est annoncer un gain sans preuve. La procédure est donc :
+
+```bash
+sudo bash outils/mesure-bore.sh            # 0 vs 1, médianes, verdict
+# puis, un réglage à la fois, en gardant la valeur par défaut comme référence
+sudo sysctl -w kernel.sched_burst_inherit_type=1
+sudo bash outils/mesure-bore.sh
+```
+
+Le fichier `files/99-n4020-sysctl.conf` laisse ces lignes commentées tant que rien n'est
+mesuré.

@@ -12,7 +12,8 @@ réel sur noyau CachyOS 7.3.5-2 (base Linux 7.3.5, patch CachyOS 47 hunks /
 | `kernel/sched/bore.o` | compile, 14 872 octets | `make kernel/sched/bore.o` |
 | `kernel/sched/` complet avec BORE | compile, 0 erreur | `kernel/sched/built-in.a` |
 | Patch BORE **tel quel** | **ne compile pas** | voir `patchs/bore-correctif-fair.patch` |
-| Gain mesuré sur la machine cible | **aucun** | pas encore mesuré, PC éteint |
+| Gain mesuré sur la machine cible | **aucun** | pas encore mesuré, PC éteint — l'outil existe désormais : `outils/mesure-bore.sh` |
+| Outils de mesure auto-vérifiés | 8 cas sur 8 | `bash outils/auto-test-outils.sh` (données simulées) |
 
 ## Le bug corrigé
 
@@ -54,13 +55,26 @@ Dépendances : `bc libelf-dev flex bison libssl-dev build-essential cpio`.
 
 ## Mesure des gains
 
-`outils/mesure-gains-noyau.sh` mesure la consommation au repos avant/après
-passage de l'ASPM en `powersupersave`, avec seuil de gain et retour arrière
-automatique.
+Trois outils, trois questions. Aucun ne produit de chiffre inventé : ils mesurent, ou ils
+disent qu'ils n'ont pas pu.
+
+| Question | Outil |
+|---|---|
+| Le nouveau noyau bat-il l'ancien ? | `benchmarks/bench.sh` puis `outils/comparer-benchs.sh` |
+| BORE gagne-t-il **sur ce noyau** ? | `outils/mesure-bore.sh` |
+| La conso au repos baisse-t-elle ? | `outils/mesure-gains-noyau.sh` |
 
 ```bash
-sudo bash outils/mesure-gains-noyau.sh
+sudo bash outils/mesure-bore.sh                              # BORE 0 vs 1, même noyau
+bash outils/comparer-benchs.sh bench-avant-*.csv bench-apres-*.csv
+sudo bash outils/mesure-gains-noyau.sh                       # conso au repos, ASPM
+bash outils/auto-test-outils.sh                              # vérifie les outils, sans toucher au système
 ```
+
+`outils/mesure-bore.sh` est la pièce qui manquait : BORE se règle à chaud
+(`/proc/sys/kernel/sched_bore`), donc on compare 0 et 1 sous charge identique, en alternant,
+avec médiane sur plusieurs passages, et le script restaure toujours la valeur d'origine.
+Protocole complet, verdicts et corrections de `bench.sh` : [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ## Ce que ce dépôt ne prétend pas
 
@@ -87,6 +101,20 @@ Trois cas vérifiés en simulation (fausse batterie, fausse politique ASPM, faux
 
 **v1.2** — `BAT` et `ASPM` surchargeables par variable d'environnement, pour tester sans
 toucher au système.
+
+**v1.3 (05/12/2026)** — `benchmarks/bench.sh` corrigé et enrichi :
+- la sortie réelle de cyclictest écrit `Max:`, l'ancien `grep` cherchait `max` en minuscules
+  et renvoyait `NA` en silence : la métrique clé n'était sans doute jamais remplie ;
+- la boucle de charge ne compilait pas en bash (`(… &) i=$((i+1))`), le script passait par
+  un `sh` plus tolérant ;
+- un bloc mort écrivait dans `$OUT.tmp`, supprimé juste après ;
+- une valeur vide devient `NA` au lieu de laisser une case vide dans le CSV ;
+- latence et débit sont mesurés 3 fois, médiane retenue ; état BORE, température et
+  consommation ajoutés au CSV.
+
+Nouveaux outils : `outils/mesure-bore.sh` (BORE 0 vs 1 sur le même noyau),
+`outils/comparer-benchs.sh` (écarts et verdicts entre deux bancs),
+`outils/auto-test-outils.sh` (8 cas sur données simulées, tous verts).
 
 ## Obtenir les sources
 
